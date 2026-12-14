@@ -1,0 +1,25 @@
+﻿pet_id,name,species,owner_id,allergies
+PT001,Mochi,Cat,OW001,Penicillin
+PT002,Lucky,Dog,OW001,
+PT003,Pudding,Rabbit,OW002,
+PT004,Max,Dog,OW003,Sulfa
+PT005,Snow,Cat,OW004,
+PT006,Bobby,Dog,OW005,
+PT007,Coco,Dog,OW005,
+PT008,Nemo,Fish,OW006,
+PT009,Tiger,Cat,OW007,
+PT010,Kiwi,Bird,OW008,
+PT011,Rocky,Dog,OW009,
+PT012,Bella,Dog,OW009,"Penicillin, Carprofen"
+PT013,Milo,Cat,OW010,
+PT014,Shell,Turtle,OW011,
+PT015,Luna,Cat,OW012,
+PT016,Buddy,Dog,OW013,
+PT017,Hammy,Hamster,OW014,
+PT018,Simba,Cat,OW015,
+PT019,Nala,Cat,OW015,
+PT020,Oreo,Rabbit,OW016,
+PT021,Duke,Dog,OW017,
+PT022,Ginger,Cat,OW018,
+PT023,Charlie,Dog,OW019,
+PT024,Peanut,Guinea pig,OW020,

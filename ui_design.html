@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Clinic UI Design</title>
+<style>
+  :root {
+    --bg: #f3f5f7; --surface: #ffffff; --raised: #f8fafb; --text: #1c2530; --muted: #5a6573; --border: #d4dae0;
+    --primary: #0f766e; --on-primary: #ffffff; --danger: #b42318; --danger-bg: #fdeceb; --warn: #7a4a00; --warn-bg: #fff2d1;
+    --ok: #106237; --ok-bg: #e3f4ea; --info: #1d4f91; --info-bg: #e6f0fb; --sidebar: #0f3d3e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10171e; --surface: #17212b; --raised: #1d2934; --text: #e5ecf2; --muted: #9aa6b2; --border: #2d3b48;
+      --primary: #2bb3a4; --on-primary: #062420; --danger: #ff8c82; --danger-bg: #3a1714; --warn: #f4c66a; --warn-bg: #382a0c;
+      --ok: #7fdca6; --ok-bg: #11301f; --info: #9cc3f5; --info-bg: #16283d; --sidebar: #0a1e1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", "Leelawadee UI", system-ui, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p, li { max-width: 72ch; }
+  .lead { color: var(--muted); }
+  code { font-family: Consolas, monospace; font-size: .9em; background: var(--raised); border: 1px solid var(--border); padding: 0 4px; border-radius: 4px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 0; }
+  nav.toc a { color: var(--primary); }
+
+  /* flows */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 8px 0 20px; }
+  .step { flex: 1 1 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; position: relative; }
+  .step b { display: block; color: var(--primary); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .step.alt { border-style: dashed; }
+  .step.stop { background: var(--danger-bg); border-color: var(--danger); }
+  .step.good { background: var(--ok-bg); border-color: var(--ok); }
+  .arrow { align-self: center; color: var(--muted); font-size: 20px; }
+
+  /* wireframes */
+  .wires { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .wire { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .wire h4 { margin: 0 0 8px; font-size: 14px; }
+  .wf { border: 1.5px solid var(--muted); border-radius: 4px; height: 210px; display: grid; gap: 4px; padding: 6px; font: 11px/1.2 Consolas, monospace; color: var(--muted); }
+  .box { border: 1px dashed var(--muted); border-radius: 3px; padding: 3px 5px; display: flex; align-items: center; }
+  .solid { background: var(--raised); border-style: solid; }
+  .warnbox { background: var(--warn-bg); color: var(--warn); border-style: solid; }
+  .dangerbox { background: var(--danger-bg); color: var(--danger); border-style: solid; }
+
+  /* design system */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sw { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); font-size: 13px; }
+  .sw div:first-child { height: 46px; }
+  .sw div:last-child { padding: 6px 8px; }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--raised); color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  .demo { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+  .btn { border-radius: 4px; padding: 7px 14px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--raised); color: var(--text); }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .btn.danger { color: var(--danger); border-color: var(--danger); background: var(--surface); }
+  .btn.off { color: var(--muted); background: var(--border); border-color: var(--border); }
+  .banner { border-radius: 4px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+
+  /* mockups */
+  figure { margin: 16px 0 28px; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pet Clinic: UI/UX design</h1>
+  <p class="lead">Desktop interface (<code>gui.py</code>, Tkinter) on top of the existing Managers. Every rule stays in
+    <code>validate()</code> and <code>can_delete()</code>; the interface only prevents mistakes earlier and explains the results.</p>
+  <nav class="toc"><a href="#flows">1. User flows</a><a href="#wire">2. Wireframes</a><a href="#system">3. Design system</a>
+    <a href="#mockups">4. High-fidelity screens</a><a href="#build">5. Build and test</a></nav>
+
+  <h2 id="flows">1. User flows</h2>
+  <h3>Book an appointment (front desk)</h3>
+  <div class="flow">
+    <div class="step"><b>Start</b>Schedule page or a pet profile → “+ Book appointment”</div><span class="arrow">→</span>
+    <div class="step"><b>Pet</b>Type part of the pet or owner name; allergies appear under the field</div><span class="arrow">→</span>
+    <div class="step"><b>When</b>Date (◀ ▶ Today), duration in 15-minute steps</div><span class="arrow">→</span>
+    <div class="step"><b>Who / where</b>Vet and room; the start-time list greys out busy times at once</div><span class="arrow">→</span>
+    <div class="step"><b>Time</b>Pick a free time; a busy one explains why (vet, room or pet busy, or outside 09:00-18:00)</div><span class="arrow">→</span>
+    <div class="step good"><b>Saved</b>Toast “Saved AP026”, block appears on the schedule</div>
+  </div>
+
+  <h3>Add a medical record with an allergy warning (vet)</h3>
+  <div class="flow">
+    <div class="step"><b>Start</b>Pet profile → “+ Medical record”: pet already filled in</div><span class="arrow">→</span>
+    <div class="step"><b>See risk</b>Allergy banner at the top of the form</div><span class="arrow">→</span>
+    <div class="step"><b>Type</b>Medication; details e.g. “Penicillin G”</div><span class="arrow">→</span>
+    <div class="step stop"><b>Blocked while typing</b>“Pet PT001 is allergic to penicillin…”; Save disabled</div><span class="arrow">→</span>
+    <div class="step"><b>Change</b>Another medicine; message clears, Save enabled</div><span class="arrow">→</span>
+    <div class="step good"><b>Saved</b>Entry appears in the pet’s medical history</div>
+  </div>
+
+  <h3>Handle a save conflict (two staff at once)</h3>
+  <div class="flow">
+    <div class="step"><b>Both open</b>Staff A and B load the same data</div><span class="arrow">→</span>
+    <div class="step"><b>A saves first</b>File fingerprint changes</div><span class="arrow">→</span>
+    <div class="step stop"><b>B saves</b>Refused: nothing overwritten (last_error = conflict)</div><span class="arrow">→</span>
+    <div class="step"><b>Recover</b>Latest data loaded; B’s form stays open with B’s input and a yellow explanation</div><span class="arrow">→</span>
+    <div class="step good"><b>Save again</b>Validated against the new data, then saved</div>
+  </div>
+  <p>Other save states: <b>busy</b> (another program is writing right now) asks “Try again?”; <b>locked</b> (file open in
+    Excel) says which file to close. In every failed case the form keeps what was typed. Pages also reload by themselves when
+    another user saves (on focus, and every few seconds when no dialog is open).</p>
+
+  <h2 id="wire">2. Wireframes</h2>
+  <div class="wires">
+    <div class="wire"><h4>Shell + Schedule (home)</h4>
+      <div class="wf" style="grid-template-columns: 70px 1fr; grid-template-rows: 26px 26px 1fr;">
+        <div class="box solid" style="grid-row: 1 / 4">Sidebar<br>Today<br>Appts<br>Pets<br>Owners<br>Records<br>Vets<br>Rooms</div>
+        <div class="box">🔍 Search (Ctrl+K)</div>
+        <div class="box">◀ Today ▶  Tue 1 Dec   [By vet|room]  [+ Book]</div>
+        <div class="box" style="align-items: flex-start">Vet 1 │ Vet 2 │ Vet 3<br>09:00 ▒▒ Mochi<br>10:30 ......... ▒▒ Lucky<br>── now line</div>
+      </div></div>
+    <div class="wire"><h4>Book appointment</h4>
+      <div class="wf" style="grid-template-columns: 1fr 110px; grid-template-rows: repeat(6, 1fr);">
+        <div class="box">Pet [search…]</div><div class="box solid" style="grid-row: 1 / 7; align-items: flex-start">Start time<br>09:00 busy<br>09:30 free<br>09:45 free<br>…</div>
+        <div class="box warnbox">⚠ Drug allergies</div><div class="box">Date ◀ ▶ Today</div>
+        <div class="box">Duration ▾</div><div class="box">Vet ▾ · Room ▾</div><div class="box">Reason   [Cancel][Save]</div>
+      </div></div>
+    <div class="wire"><h4>Pet profile</h4>
+      <div class="wf" style="grid-template-rows: 24px 24px 20px 1fr 1fr;">
+        <div class="box dangerbox">⚠ DRUG ALLERGIES: Penicillin</div>
+        <div class="box">Mochi · Cat · PT001     [+ Book] [+ Record] [Edit]</div>
+        <div class="box">Owner · phone [Copy]</div>
+        <div class="box">Upcoming appointments (table)</div>
+        <div class="box">Medical history  [All|Vaccine|Medication|Treatment]</div>
+      </div></div>
+    <div class="wire"><h4>Medical record form</h4>
+      <div class="wf" style="grid-template-rows: repeat(7, 1fr);">
+        <div class="box">Pet [search…]</div><div class="box warnbox">⚠ Drug allergies: Penicillin</div>
+        <div class="box">Vet ▾</div><div class="box">Date</div><div class="box">Type ▾ (Vaccine/Medication/Treatment)</div>
+        <div class="box">Details  ⛔ allergic … (live)</div><div class="box">[Cancel] [Save — disabled]</div>
+      </div></div>
+    <div class="wire"><h4>List page (owners, pets, vets, rooms, records, appointments)</h4>
+      <div class="wf" style="grid-template-rows: 26px 26px 1fr;">
+        <div class="box">Title · count                    [+ New]</div>
+        <div class="box">Filter [……]          [Edit] [Delete] [Open]</div>
+        <div class="box" style="align-items: flex-start">ID ▲ │ Name │ … (click heading to sort)<br>Empty: “No owners yet. Press + New owner.”</div>
+      </div></div>
+    <div class="wire"><h4>States</h4>
+      <div class="wf" style="grid-template-rows: repeat(6, 1fr);">
+        <div class="box" style="background: var(--ok-bg); color: var(--ok); border-style: solid">✓ Toast: Saved OW021</div>
+        <div class="box dangerbox">Please fix 2 problems below (+ message under each field)</div>
+        <div class="box warnbox">Another user changed this data… input kept</div>
+        <div class="box">Dialog: Another user is saving. Try again?</div>
+        <div class="box">Dialog: owners.csv cannot be written (Excel)</div>
+        <div class="box">Start-up dialog: data files could not be loaded</div>
+      </div></div>
+  </div>
+
+  <h2 id="system">3. Design system</h2>
+  <p>Tokens live in <code>PALETTES</code> at the top of <code>gui.py</code>; this page uses the same values.</p>
+  <h3>Colour (light / dark)</h3>
+  <div class="swatches">
+    <div class="sw"><div style="background:#0f766e"></div><div><b>primary</b><br>#0f766e / #2bb3a4</div></div>
+    <div class="sw"><div style="background:#0f3d3e"></div><div><b>sidebar</b><br>#0f3d3e / #0a1e1f</div></div>
+    <div class="sw"><div style="background:#f3f5f7"></div><div><b>bg</b><br>#f3f5f7 / #10171e</div></div>
+    <div class="sw"><div style="background:#ffffff"></div><div><b>surface</b><br>#ffffff / #17212b</div></div>
+    <div class="sw"><div style="background:#1c2530"></div><div><b>text</b><br>#1c2530 / #e5ecf2</div></div>
+    <div class="sw"><div style="background:#5a6573"></div><div><b>muted</b><br>#5a6573 / #9aa6b2</div></div>
+    <div class="sw"><div style="background:#b42318"></div><div><b>danger</b> on #fdeceb<br>allergies, errors</div></div>
+    <div class="sw"><div style="background:#7a4a00"></div><div><b>warn</b> on #fff2d1<br>conflict, allergy note</div></div>
+    <div class="sw"><div style="background:#106237"></div><div><b>ok</b> on #e3f4ea<br>saved, no allergies</div></div>
+    <div class="sw"><div style="background:#d92d20"></div><div><b>now line</b><br>#d92d20 / #ff6b5e</div></div>
+  </div>
+  <p>Text pairs meet WCAG 2.1 AA (4.5:1) in both themes. Warnings never rely on colour alone: each carries an icon (⚠ ⛔ ✓)
+    and words. Schedule blocks use six soft tints (one per vet) with a primary left edge.</p>
+  <h3>Type, spacing, components</h3>
+  <div class="scroll"><table>
+    <tr><th>Token</th><th>Value</th><th>Used for</th></tr>
+    <tr><td>Font</td><td>Segoe UI (Thai falls back to Leelawadee UI)</td><td>Everything; Consolas for the time list</td></tr>
+    <tr><td>Type scale</td><td>17 bold · 15 bold · 13 bold · 11 bold · 10 · 9</td><td>Page title · dialog title · date · section · body · help/errors</td></tr>
+    <tr><td>Spacing</td><td>4 · 8 · 12 · 16 · 24 px</td><td>Field gap 10, page padding 24, dialog padding 26</td></tr>
+    <tr><td>Row heights</td><td>Table 28 px · schedule 28 px per 15 min</td><td>A 30-minute block fits two lines</td></tr>
+    <tr><td>Radius</td><td>4 px (Tk draws square corners; the web docs use 4-8)</td><td>Buttons, inputs, banners</td></tr>
+  </table></div>
+  <div class="demo"><span class="btn primary">+ Book appointment</span><span class="btn">Edit</span><span class="btn danger">Delete</span><span class="btn off">Save (blocked)</span></div>
+  <div class="demo" style="flex-direction: column; align-items: stretch">
+    <div class="banner" style="background: var(--danger-bg); color: var(--danger)">⚠ DRUG ALLERGIES: Penicillin</div>
+    <div class="banner" style="background: var(--warn-bg); color: var(--warn)">Another user changed this data while you were editing. Nothing was overwritten.</div>
+    <div class="banner" style="background: var(--ok-bg); color: var(--ok)">✓ Saved AP026.</div>
+  </div>
+  <h3>Keyboard</h3>
+  <p><code>Ctrl+K</code> search · <code>Enter</code> save (or open in lists) · <code>Esc</code> cancel / close ·
+    <code>Delete</code> delete the selected row · <code>Tab</code> follows each form top to bottom.</p>
+
+  <h2 id="mockups">4. High-fidelity screens</h2>
+  <p>Screenshots of the working program (<code>python test_gui.py --shots</code> regenerates them).</p>
+  <figure><img src="screenshots/today_light.png" alt="Schedule with one column per vet and appointment blocks"><figcaption>Today / schedule, by vet. ⚠ marks a pet with drug allergies.</figcaption></figure>
+  <figure><img src="screenshots/book_busy_slot.png" alt="Booking form with busy times greyed out"><figcaption>Book appointment: busy start times are greyed out and explained before saving.</figcaption></figure>
+  <figure><img src="screenshots/pet_profile.png" alt="Pet profile with red allergy banner, upcoming appointments and medical history"><figcaption>Pet profile: allergies first, owner phone with Copy, upcoming visits, filterable medical history.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="screenshots/record_allergy_block.png" alt="Medical record form blocking a medicine the pet is allergic to"><figcaption>Allergy checked while typing; Save is disabled.</figcaption></figure>
+    <figure><img src="screenshots/save_conflict.png" alt="Owner form showing a conflict warning and keeping the typed values"><figcaption>Conflict: nothing overwritten, input kept.</figcaption></figure>
+    <figure><img src="screenshots/owner_errors.png" alt="Owner form with errors under name and phone"><figcaption>Validation messages under their fields.</figcaption></figure>
+    <figure><img src="screenshots/search.png" alt="Global search results"><figcaption>Global search across every kind of record.</figcaption></figure>
+  </div>
+  <figure><img src="screenshots/pets_list.png" alt="Pets list with allergy column"><figcaption>List page: filter, sortable headings, Edit / Delete / Open profile, toast.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="screenshots/today_dark.png" alt="Schedule in dark theme"><figcaption>Dark theme.</figcaption></figure>
+    <figure><img src="screenshots/book_dark.png" alt="Booking form in dark theme"><figcaption>Dark theme booking with allergy note.</figcaption></figure>
+  </div>
+
+  <h2 id="build">5. Build and test</h2>
+  <p>Run <code>python gui.py</code>. Checks: <code>python test_gui.py</code> (40 interface checks) and
+    <code>python test_clinic.py .</code> (62 rule checks). The full checklist is in <code>README.md</code>.</p>
+  <p>Not built, because the data has no field for it yet: <b>check-in status</b> on appointments. Adding a
+    <code>status</code> column to <code>Appointment</code> would enable a “Check in” action on schedule blocks.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿record_id,pet_id,vet_id,date,record_type,details
+MR001,PT001,VT001,2026-11-01,Vaccine,Rabies vaccine
+MR002,PT001,VT001,2026-11-01,Medication,"Doxycycline 25 mg, 5 days"
+MR003,PT002,VT001,2026-11-02,Vaccine,DHPP vaccine
+MR004,PT003,VT003,2026-11-03,Treatment,Teeth trimming
+MR005,PT004,VT002,2026-11-04,Treatment,Wound stitched after surgery
+MR006,PT004,VT002,2026-11-04,Medication,"Amoxicillin 100 mg, 7 days"
+MR007,PT005,VT001,2026-11-05,Vaccine,FVRCP vaccine
+MR008,PT008,VT003,2026-11-06,Treatment,Fin rot salt bath
+MR009,PT010,VT003,2026-11-07,Treatment,Beak trim
+MR010,PT012,VT001,2026-11-08,Vaccine,Rabies vaccine
+MR011,PT012,VT002,2026-11-08,Medication,"Meloxicam 1 mg, 3 days"
+MR012,PT014,VT003,2026-11-09,Treatment,Shell cleaning
