@@ -4,12 +4,6 @@ CPE 102 group project. Register owners and pets, book appointments with a vet an
 and keep each pet's medical record (vaccines, medications, treatments, drug allergies).
 Several staff can use it at the same time on the same `data/` folder.
 
-| Member | Part |
-|---|---|
-| อลิซ | BaseManager, AppointmentManager |
-| รวงข้าว | main.py, PetManager |
-| ผักบุ้ง | OwnerManager |
-
 ## Files
 
 ```
